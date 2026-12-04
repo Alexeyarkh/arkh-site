@@ -345,7 +345,7 @@
   addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal(); });
   $$(".js-showreel").forEach(b => b.addEventListener("click", () =>
     openModal({ title: "Шоурил " + brand, cat: "Избранное", video: S.SHOWREEL_VIDEO, ratio: "wide",
-      task: "Несколько лет съёмок в 45 секундах.", result: "Что у вас в планах?", cta: "Обсудить проект →" }, b)));
+      task: "Наши лучшие работы. Сочная реклама и вертикальный контент.", result: "Давайте обсудим ваш проект.", cta: "Написать в Telegram →" }, b)));
 
   /* ---------- Backstage strip ---------- */
   const strip = $("#backstageStrip");
