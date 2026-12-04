@@ -61,8 +61,8 @@
   </a>
   <nav class="nav" aria-label="Основное меню">
     <a href="#about" class="nav__link">О нас</a>
-    <a href="#services" class="nav__link">Услуги</a>
     <a href="#works" class="nav__link">Работы</a>
+    <a href="#services" class="nav__link">Услуги</a>
     <a href="#backstage" class="nav__link">Бэкстейдж</a>
   </nav>
   <div class="header__right">
@@ -74,8 +74,8 @@
 
 <div class="mobile-menu" aria-hidden="true">
   <a href="#about"><i class="mono">01</i>О нас</a>
-  <a href="#services"><i class="mono">02</i>Услуги</a>
-  <a href="#works"><i class="mono">03</i>Работы</a>
+  <a href="#works"><i class="mono">02</i>Работы</a>
+  <a href="#services"><i class="mono">03</i>Услуги</a>
   <a href="#backstage"><i class="mono">04</i>Бэкстейдж</a>
   <a href="#" class="js-tg mobile-menu__tg">Написать в Telegram →</a>
 </div>
@@ -180,7 +180,7 @@
   <div class="container">
     <div class="section-label"><span>01</span>О студии</div>
     <p class="manifest js-words">
-      <b class="js-brand">arkh</b> — видеопродакшн <em>смелых</em> авторов, которые превращают задачи бизнеса в видео, от которого <em>невозможно</em> оторваться
+      <b class="js-brand">arkh</b>. Видеопродакшн <em>смелых</em> авторов, которые превращают задачи бизнеса в видео, от которого <em>невозможно</em> оторваться
     </p>
     <p class="about__note reveal">Работаем в Твери, Москве и Санкт-Петербурге.</p>
 
@@ -223,35 +223,31 @@
   </div>
 </section>
 
-<!-- ================= SERVICES ================= -->
-<section class="services section" id="services">
+<!-- ================= WORKS ================= -->
+<section class="works section" id="works">
   <div class="container">
-    <div class="section-head">
-      <div class="section-label"><span>02</span>Что мы делаем</div>
-      <h2 class="h2 reveal">Услуги</h2>
+    <div class="section-head section-head--row">
+      <div>
+        <div class="section-label"><span>02</span>Портфолио</div>
+        <h2 class="h2 reveal">Работы</h2>
+      </div>
+      <div class="works__controls">
+      <div class="filters" role="group" aria-label="Фильтр работ">
+        <button class="chip is-active" data-filter="all" aria-pressed="true">Все</button>
+        <button class="chip" data-filter="ads" aria-pressed="false">Реклама</button>
+        <button class="chip" data-filter="reels" aria-pressed="false">Вертикальный контент</button>
+        <button class="chip" data-filter="motion" aria-pressed="false">Моушн-дизайн</button>
+        <button class="chip" data-filter="brand" aria-pressed="false">Имиджевые</button>
+      </div>
+      <div class="arrows">
+        <button class="arrow js-prev" type="button" aria-label="Предыдущая работа">←</button>
+        <button class="arrow js-next" type="button" aria-label="Следующая работа">→</button>
+      </div>
+      </div>
     </div>
-    <ul class="svc">
-      <li class="svc__item" tabindex="0" role="link" aria-label="Смотреть рекламные ролики" data-cursor data-preview="assets/img/services/ads.jpg">
-        <span class="svc__num mono">01</span>
-        <h3 class="svc__title"><a href="reklama.html" tabindex="-1">Рекламные кампании</a></h3>
-        <p class="svc__desc">Снимаем рекламу для запуска продукта, сезонных кампаний и новых коллекций.</p>
-        <span class="svc__arrow">↗</span>
-      </li>
-      <li class="svc__item" tabindex="0" role="link" aria-label="Смотреть вертикальные ролики" data-cursor data-preview="assets/img/services/reels.jpg">
-        <span class="svc__num mono">02</span>
-        <h3 class="svc__title"><a href="vertikalnyj-kontent.html" tabindex="-1">Вертикальный контент</a></h3>
-        <p class="svc__desc">Короткая реклама, анонсы и серии для соцсетей.</p>
-        <span class="svc__arrow">↗</span>
-      </li>
-      <li class="svc__item" tabindex="0" role="link" aria-label="Смотреть имиджевые фильмы" data-cursor data-preview="assets/img/services/brand.jpg">
-        <span class="svc__num mono">03</span>
-        <h3 class="svc__title"><a href="imidzhevye-filmy.html" tabindex="-1">Имиджевые фильмы</a></h3>
-        <p class="svc__desc">Фильмы о бренде, его людях и производстве. Для сайта, презентаций и выставок.</p>
-        <span class="svc__arrow">↗</span>
-      </li>
-    </ul>
   </div>
-  <div class="svc-preview" aria-hidden="true"><img alt=""><span class="svc-preview__label mono">Смотреть работы ↗</span></div>
+  <div class="works__scroller" tabindex="0" aria-label="Лента работ. Листайте вбок"><div class="works__grid" id="worksGrid"></div></div>
+  <div class="container"><div class="works__bar" aria-hidden="true"><span></span></div></div>
 </section>
 
 <!-- ================= CLIENTS ================= -->
@@ -287,31 +283,35 @@
   </div>
 </section>
 
-<!-- ================= WORKS ================= -->
-<section class="works section" id="works">
+<!-- ================= SERVICES ================= -->
+<section class="services section" id="services">
   <div class="container">
-    <div class="section-head section-head--row">
-      <div>
-        <div class="section-label"><span>04</span>Портфолио</div>
-        <h2 class="h2 reveal">Работы</h2>
-      </div>
-      <div class="works__controls">
-      <div class="filters" role="group" aria-label="Фильтр работ">
-        <button class="chip is-active" data-filter="all" aria-pressed="true">Все</button>
-        <button class="chip" data-filter="ads" aria-pressed="false">Реклама</button>
-        <button class="chip" data-filter="reels" aria-pressed="false">Вертикальный контент</button>
-        <button class="chip" data-filter="motion" aria-pressed="false">Моушн-дизайн</button>
-        <button class="chip" data-filter="brand" aria-pressed="false">Имиджевые</button>
-      </div>
-      <div class="arrows">
-        <button class="arrow js-prev" type="button" aria-label="Предыдущая работа">←</button>
-        <button class="arrow js-next" type="button" aria-label="Следующая работа">→</button>
-      </div>
-      </div>
+    <div class="section-head">
+      <div class="section-label"><span>04</span>Что мы делаем</div>
+      <h2 class="h2 reveal">Услуги</h2>
     </div>
+    <ul class="svc">
+      <li class="svc__item" tabindex="0" role="link" aria-label="Смотреть рекламные ролики" data-cursor data-preview="assets/img/services/ads.jpg">
+        <span class="svc__num mono">01</span>
+        <h3 class="svc__title"><a href="reklama.html" tabindex="-1">Рекламные кампании</a></h3>
+        <p class="svc__desc">Снимаем рекламу для запуска продукта, сезонных кампаний и новых коллекций.</p>
+        <span class="svc__arrow">↗</span>
+      </li>
+      <li class="svc__item" tabindex="0" role="link" aria-label="Смотреть вертикальные ролики" data-cursor data-preview="assets/img/services/reels.jpg">
+        <span class="svc__num mono">02</span>
+        <h3 class="svc__title"><a href="vertikalnyj-kontent.html" tabindex="-1">Вертикальный контент</a></h3>
+        <p class="svc__desc">Короткая реклама, анонсы и серии для соцсетей.</p>
+        <span class="svc__arrow">↗</span>
+      </li>
+      <li class="svc__item" tabindex="0" role="link" aria-label="Смотреть имиджевые фильмы" data-cursor data-preview="assets/img/services/brand.jpg">
+        <span class="svc__num mono">03</span>
+        <h3 class="svc__title"><a href="imidzhevye-filmy.html" tabindex="-1">Имиджевые фильмы</a></h3>
+        <p class="svc__desc">Фильмы о бренде, его людях и производстве. Для сайта, презентаций и выставок.</p>
+        <span class="svc__arrow">↗</span>
+      </li>
+    </ul>
   </div>
-  <div class="works__scroller" tabindex="0" aria-label="Лента работ. Листайте вбок"><div class="works__grid" id="worksGrid"></div></div>
-  <div class="container"><div class="works__bar" aria-hidden="true"><span></span></div></div>
+  <div class="svc-preview" aria-hidden="true"><img alt=""><span class="svc-preview__label mono">Смотреть работы ↗</span></div>
 </section>
 
 <!-- ================= BACKSTAGE ================= -->
@@ -385,7 +385,7 @@
       </div>
       <div class="footer__col">
         <span class="footer__h mono">Разделы</span>
-        <a href="#about">О нас</a><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#backstage">Бэкстейдж</a>
+        <a href="#about">О нас</a><a href="#works">Работы</a><a href="#services">Услуги</a><a href="#backstage">Бэкстейдж</a>
       </div>
       <div class="footer__col">
         <span class="footer__h mono">Услуги</span>
@@ -435,6 +435,6 @@
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/main.js?v=43" defer></script>
+<script src="assets/js/main.js?v=44" defer></script>
 </body>
 </html>

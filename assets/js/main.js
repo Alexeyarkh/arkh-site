@@ -629,8 +629,8 @@
   root.classList.add("morph");
   const BLACK = "#0a0a0a", PAPER = "#ecebe6";
   const scenes = [
-    [".ticker", BLACK], ["#about", PAPER], ["#services", BLACK], [".clients", BLACK],
-    [".why__banner", BLACK], [".why__body", PAPER], ["#works", BLACK], ["#backstage", PAPER], ["#contact", BLACK],
+    [".ticker", BLACK], ["#about", PAPER], ["#works", BLACK], [".clients", BLACK],
+    [".why__banner", BLACK], [".why__body", PAPER], ["#services", BLACK], ["#backstage", PAPER], ["#contact", BLACK],
   ];
   gsap.set(document.body, { backgroundColor: BLACK });
   scenes.reduce((prev, [sel, color]) => {
