@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = {"css": 44, "config": 32, "js": 2}  # поднимайте при правках, чтобы браузеры не брали старое
+V = {"css": 44, "config": 32, "js": 2, "case_css": 46, "case_js": 3}
 SITE = "https://arkhfilm.ru"
 EMAIL = "arkhfilm@gmail.com"
 CITIES = ("Тверь", "Москва", "Санкт-Петербург")
@@ -65,7 +65,7 @@ CASES = {
         "«Мистер Ант» обратились ко мне перед Новым годом. Они хотели показать свои наборы для экспериментов как подарок и искали идею для рекламы на маркетплейсах и в интернете. Мы начали с самих наборов: посмотрели, какие опыты в них есть и что из этого может стать историей.\n\n"
         "В одном наборе был опыт «Дракон» с маленьким вулканом. Я предложил клиенту простой ход: ребёнок запускает вулкан, а из него вылетает настоящий огнедышащий дракон. С кристаллами придумали похожую сцену. Дома дети выращивают их сами, а в ролике оказываются под водой и трогают огромные кристаллы руками. Мне хотелось, чтобы ребёнок посмотрел это и подумал: «Я тоже хочу попробовать».\n\n"
         "Мы написали сценарий и собрали черновую визуализацию, чтобы вместе с клиентом ещё до съёмки увидеть, как комната переходит в сказочный мир. Потом подготовили съёмку и сняли сцены с детьми. С ребятами было здорово работать, на площадке было легко и весело.\n\n"
-        "После съёмки команда по графике вписала дракона и подводный мир в отснятые кадры. Сделали цветокоррекцию, собрали монтаж под музыку и показали клиенту финальную версию. Его первая реакция: «Просто вау, спасибо огромное!»",
+        "После съёмки команда по графике вписала дракона и подводный мир в отснятые кадры. Сделали цветокоррекцию, собрали монтаж под музыку и показали клиенту финальную версию.",
         []),
     "sulyanov": ("Вертикальный анонс мероприятия с Анатолием Сульяновым",
         "Динамичный вертикальный ролик-анонс бойцовского события: герой-спикер в октагоне, кинетическая типографика и монтаж в ритм музыки.",
@@ -100,6 +100,12 @@ CASES = {
     "orange-mebel": ("Имиджевый ролик для «Оранж Мебель»",
         "Ролик с основателем мебельной компании: производство, подход к клиентам и 3D-визуализация кухни с интерфейсом подбора материалов.",
         ["Сценарий и интервью", "Съёмка на производстве", "3D-визуализация", "Монтаж, цвет и звук"]),
+}
+
+CASE_QUOTES = {"pro-opyty": "Просто вау, спасибо огромное!"}
+FRAME_CAPTIONS = {
+    "pro-opyty": ["Набор для опытов", "Дети открывают набор", "Дракон в гостиной",
+                 "Набор «Коралловый сад»", "Дети среди кристаллов", "Линейка наборов"],
 }
 
 e = lambda t: html.escape(t, quote=True)
@@ -206,6 +212,20 @@ MODAL = """
 </div>
 """
 
+STILL_VIEWER = """
+<dialog class="still-viewer" id="stillViewer" aria-label="Просмотр кадров">
+  <div class="still-viewer__bar">
+    <span class="mono" data-still-caption aria-live="polite"></span>
+    <form method="dialog"><button type="submit" aria-label="Закрыть">×</button></form>
+  </div>
+  <div class="still-viewer__media"></div>
+  <div class="still-viewer__controls">
+    <button type="button" data-still-step="-1" aria-label="Предыдущий кадр">←</button>
+    <button type="button" data-still-step="1" aria-label="Следующий кадр">→</button>
+  </div>
+</dialog>
+"""
+
 CTA = """
   <section class="container svc-cta">
     <h2 class="svc-cta__title">Обсудим ваш проект?</h2>
@@ -292,7 +312,7 @@ def build_case(w, works):
     s = next(x for x in SERVICES if x["cat"] == w["category"])
     h1, about, done = CASES[w["key"]]
     paragraphs = about.split("\n\n")
-    about_html = "\n".join(f'      <p class="case__text">{e(paragraph)}</p>' for paragraph in paragraphs)
+    about_html = "\n".join(f'        <p class="case__text">{e(paragraph)}</p>' for paragraph in paragraphs)
     url = f"{SITE}/{w['page']}"
     vert = w.get("ratio") == "vertical"
     poster = w["poster"].split("?")[0]
@@ -309,13 +329,25 @@ def build_case(w, works):
             {"@type": "ListItem", "position": 2, "name": s["name"], "item": f"{SITE}/{s['file']}"},
             {"@type": "ListItem", "position": 3, "name": w["title"], "item": url}]},
     ]}
-    done_html = "\n".join(f"        <li>{e(d)}</li>" for d in done)
+    done_html = "\n".join(f"          <li>{e(d)}</li>" for d in done)
     done_block = f'''
-      <h2 class="case__h">Что сделали</h2>
-      <ul class="case__list">
+        <h3 class="case__h">Что сделали</h3>
+        <ul class="case__list">
 {done_html}
-      </ul>''' if done else ""
-    result = f'\n      <p class="case__result">{e(w["result"])}</p>' if w.get("result") else ""
+        </ul>''' if done else ""
+    result = f'\n        <p class="case__result">{e(w["result"])}</p>' if w.get("result") else ""
+    quote = CASE_QUOTES.get(w["key"])
+    quote_html = f'\n        <blockquote class="case__quote">«{e(quote)}»<span>Реакция клиента</span></blockquote>' if quote else ""
+    frame_paths = sorted((ROOT / "assets/img/frames" / w["key"]).glob("*.jpg"))
+    if len(frame_paths) != 6:
+        raise SystemExit(f"Нужно шесть кадров для проекта {w['key']}. Найдено: {len(frame_paths)}")
+    captions = FRAME_CAPTIONS.get(w["key"]) or [f'{w["title"]}, кадр {i}' for i in range(1, 7)]
+    width, height = (720, 1280) if vert else (1280, 720)
+    frames = "\n".join(
+        f'      <a href="{path.relative_to(ROOT).as_posix()}" data-case-still>'
+        f'<img src="{path.relative_to(ROOT).as_posix()}" width="{width}" height="{height}" loading="lazy" decoding="async" alt="{e(caption)}"></a>'
+        for path, caption in zip(frame_paths, captions)
+    )
     more = "\n".join(
         f'    <a class="svc-more__card" href="{o["page"]}" style="background-image:url({o["poster"]})">'
         f'<span class="mono">{e(o["client"])}</span><strong>{e(o["title"])} ↗</strong></a>' for o in others)
@@ -327,14 +359,21 @@ def build_case(w, works):
     <p class="svc-page__count mono">{e(w["client"])} · {"Вертикальный 9:16" if vert else "Горизонтальный 16:9"} · {s["name"]}</p>
   </section>
 
-  <section class="container case">
+  <div class="container case">
     <div class="case__player{" case__player--vertical" if vert else ""}">
       <video src="{w["video"]}" poster="{w["poster"]}" controls playsinline preload="none"></video>
     </div>
-    <div class="case__info">
-      <h2 class="case__h">О проекте</h2>
-{about_html}{result}{done_block}
-      <a href="#" class="btn btn--fire js-tg">Хочу так же <span class="btn__arrow">→</span></a>
+    <section class="case__story" aria-labelledby="caseStoryTitle">
+      <h2 class="case__h" id="caseStoryTitle">О проекте</h2>
+      <div class="case__info">
+{about_html}{result}{done_block}{quote_html}
+      </div>
+    </section>
+  </div>
+  <section class="container case__gallery" aria-labelledby="caseGalleryTitle">
+    <h2 class="case__h case__h--more" id="caseGalleryTitle">Кадры из ролика</h2>
+    <div class="case__frames{" case__frames--vertical" if vert else ""}">
+{frames}
     </div>
   </section>
 {CTA.format(email=EMAIL)}
@@ -347,9 +386,9 @@ def build_case(w, works):
 </main>
 """
     page = HEAD.format(title=e(title), desc=e(desc), url=url, og_title=e(w["title"] + " | arkh"),
-                       og_image=f"{SITE}/{poster}", v_css=V["css"], ld=json.dumps(ld, ensure_ascii=False),
+                       og_image=f"{SITE}/{poster}", v_css=V["case_css"], ld=json.dumps(ld, ensure_ascii=False),
                        body_attr="", nav=nav_html(s))
-    page += body + TAIL.format(email=EMAIL, modal="", v_config=V["config"], v_js=V["js"])
+    page += body + TAIL.format(email=EMAIL, modal=STILL_VIEWER, v_config=V["config"], v_js=V["case_js"])
     (ROOT / w["page"]).write_text(page, encoding="utf-8")
     print("ok", w["page"])
 

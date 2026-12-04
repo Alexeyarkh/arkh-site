@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="assets/fonts/fonts.css?v=1">
-  <link rel="stylesheet" href="assets/css/style.css?v=44">
+  <link rel="stylesheet" href="assets/css/style.css?v=46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoObject", "name": "Имиджевый ролик для «Оранж Мебель»", "description": "Ролик с основателем мебельной компании: производство, подход к клиентам и 3D-визуализация кухни с интерфейсом подбора материалов.", "thumbnailUrl": "https://arkhfilm.ru/assets/img/works/orange-mebel.jpg", "contentUrl": "https://arkhfilm.ru/assets/video/works/orange-mebel.mp4", "uploadDate": "2026-10-13", "inLanguage": "ru", "publisher": {"@id": "https://arkhfilm.ru/#org"}, "creator": {"@id": "https://arkhfilm.ru/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://arkhfilm.ru/"}, {"@type": "ListItem", "position": 2, "name": "Имиджевые фильмы", "item": "https://arkhfilm.ru/imidzhevye-filmy.html"}, {"@type": "ListItem", "position": 3, "name": "Оранж Мебель", "item": "https://arkhfilm.ru/proekt-orange-mebel.html"}]}]}</script>
 </head>
 <body class="svc-page">
@@ -46,21 +46,33 @@
     <p class="svc-page__count mono">Мебельная компания · Горизонтальный 16:9 · Имиджевые фильмы</p>
   </section>
 
-  <section class="container case">
+  <div class="container case">
     <div class="case__player">
       <video src="assets/video/works/orange-mebel.mp4" poster="assets/img/works/orange-mebel.jpg?v=2" controls playsinline preload="none"></video>
     </div>
-    <div class="case__info">
-      <h2 class="case__h">О проекте</h2>
-      <p class="case__text">Ролик с основателем мебельной компании: производство, подход к клиентам и 3D-визуализация кухни с интерфейсом подбора материалов.</p>
-      <h2 class="case__h">Что сделали</h2>
-      <ul class="case__list">
-        <li>Сценарий и интервью</li>
-        <li>Съёмка на производстве</li>
-        <li>3D-визуализация</li>
-        <li>Монтаж, цвет и звук</li>
-      </ul>
-      <a href="#" class="btn btn--fire js-tg">Хочу так же <span class="btn__arrow">→</span></a>
+    <section class="case__story" aria-labelledby="caseStoryTitle">
+      <h2 class="case__h" id="caseStoryTitle">О проекте</h2>
+      <div class="case__info">
+        <p class="case__text">Ролик с основателем мебельной компании: производство, подход к клиентам и 3D-визуализация кухни с интерфейсом подбора материалов.</p>
+        <h3 class="case__h">Что сделали</h3>
+        <ul class="case__list">
+          <li>Сценарий и интервью</li>
+          <li>Съёмка на производстве</li>
+          <li>3D-визуализация</li>
+          <li>Монтаж, цвет и звук</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+  <section class="container case__gallery" aria-labelledby="caseGalleryTitle">
+    <h2 class="case__h case__h--more" id="caseGalleryTitle">Кадры из ролика</h2>
+    <div class="case__frames">
+      <a href="assets/img/frames/orange-mebel/01.jpg" data-case-still><img src="assets/img/frames/orange-mebel/01.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Оранж Мебель, кадр 1"></a>
+      <a href="assets/img/frames/orange-mebel/02.jpg" data-case-still><img src="assets/img/frames/orange-mebel/02.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Оранж Мебель, кадр 2"></a>
+      <a href="assets/img/frames/orange-mebel/03.jpg" data-case-still><img src="assets/img/frames/orange-mebel/03.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Оранж Мебель, кадр 3"></a>
+      <a href="assets/img/frames/orange-mebel/04.jpg" data-case-still><img src="assets/img/frames/orange-mebel/04.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Оранж Мебель, кадр 4"></a>
+      <a href="assets/img/frames/orange-mebel/05.jpg" data-case-still><img src="assets/img/frames/orange-mebel/05.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Оранж Мебель, кадр 5"></a>
+      <a href="assets/img/frames/orange-mebel/06.jpg" data-case-still><img src="assets/img/frames/orange-mebel/06.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Оранж Мебель, кадр 6"></a>
     </div>
   </section>
 
@@ -104,7 +116,19 @@
   </div>
 </footer>
 
+<dialog class="still-viewer" id="stillViewer" aria-label="Просмотр кадров">
+  <div class="still-viewer__bar">
+    <span class="mono" data-still-caption aria-live="polite"></span>
+    <form method="dialog"><button type="submit" aria-label="Закрыть">×</button></form>
+  </div>
+  <div class="still-viewer__media"></div>
+  <div class="still-viewer__controls">
+    <button type="button" data-still-step="-1" aria-label="Предыдущий кадр">←</button>
+    <button type="button" data-still-step="1" aria-label="Следующий кадр">→</button>
+  </div>
+</dialog>
+
 <script src="assets/js/config.js?v=32" defer></script>
-<script src="assets/js/category.js?v=2" defer></script>
+<script src="assets/js/category.js?v=3" defer></script>
 </body>
 </html>

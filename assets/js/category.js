@@ -9,7 +9,44 @@
   $$(".js-tg").forEach(a => { a.href = S.TELEGRAM_URL || "#"; a.target = "_blank"; a.rel = "noopener"; });
   $$(".js-year").forEach(el => (el.textContent = new Date().getFullYear()));
   // project page player: open quieter — the reels are mixed loud
-  $$(".case__player video").forEach(v => (v.volume = .3));
+  const caseVideo = $(".case__player video");
+  if (caseVideo) caseVideo.volume = .3;
+
+  const stillViewer = $("#stillViewer");
+  if (stillViewer && typeof stillViewer.showModal === "function") {
+    const stills = $$("[data-case-still]");
+    const fullFrame = document.createElement("img");
+    $(".still-viewer__media", stillViewer).append(fullFrame);
+    const caption = $("[data-still-caption]", stillViewer);
+    let current = 0;
+    let opener;
+
+    function showStill(index) {
+      current = (index + stills.length) % stills.length;
+      const link = stills[current];
+      fullFrame.alt = $("img", link).alt;
+      fullFrame.src = link.href;
+      caption.textContent = `${current + 1} / ${stills.length} · ${fullFrame.alt}`;
+    }
+
+    stills.forEach((link, index) => link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      caseVideo?.pause();
+      showStill(index);
+      stillViewer.showModal();
+    }));
+    $$("[data-still-step]", stillViewer).forEach(button => button.addEventListener("click", () => {
+      showStill(current + Number(button.dataset.stillStep));
+    }));
+    stillViewer.addEventListener("keydown", event => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      showStill(current + (event.key === "ArrowRight" ? 1 : -1));
+    });
+    stillViewer.addEventListener("close", () => opener?.focus({ preventScroll: true }));
+  }
 
   const modal = $("#modal");
   const works = S.WORKS || [];
