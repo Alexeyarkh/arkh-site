@@ -326,6 +326,7 @@
     $(".modal__title", modal).textContent = w.title;
     $(".modal__task", modal).textContent = w.task || "";
     $(".modal__result", modal).textContent = w.result || "";
+    $(".modal__info .js-tg", modal).textContent = w.cta || "Хочу так же →";
     $(".modal__more", modal).href = w.page || "#";
     const mv = $("video", player);
     if (mv) mv.volume = .3; // open quieter — the reels are mixed loud
@@ -343,8 +344,8 @@
   $$("[data-close]", modal).forEach(b => b.addEventListener("click", closeModal));
   addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal(); });
   $$(".js-showreel").forEach(b => b.addEventListener("click", () =>
-    openModal({ title: "Шоурил " + brand, cat: "Шоурил", video: S.SHOWREEL_VIDEO, ratio: "wide",
-      task: "Лучшие моменты наших съёмок за последний год.", result: "Понравилось? Напишите нам в Telegram." }, b)));
+    openModal({ title: "Шоурил " + brand, cat: "Избранное", video: S.SHOWREEL_VIDEO, ratio: "wide",
+      task: "Несколько лет съёмок в 45 секундах.", result: "Что у вас в планах?", cta: "Обсудить проект →" }, b)));
 
   /* ---------- Backstage strip ---------- */
   const strip = $("#backstageStrip");
