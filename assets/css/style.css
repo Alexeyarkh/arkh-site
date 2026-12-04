@@ -731,6 +731,10 @@ ol, ul { padding: 0; list-style: none; }
 
 /* ---------- Backstage ---------- */
 .backstage { padding: clamp(96px, 13vw, 200px) 0; overflow: hidden; }
+.backstage__title {
+  font: 700 clamp(21px, 2.5vw, 36px)/1.15 var(--f-display);
+  letter-spacing: -.035em;
+}
 .strip { display: flex; gap: 14px; margin: clamp(56px, 7vw, 100px) 0; width: max-content; animation: marquee 180s linear infinite; }
 .strip:hover { animation-play-state: paused; }
 .shot { position: relative; flex: none; height: clamp(240px, 30vw, 440px); aspect-ratio: 4 / 5; border-radius: var(--radius-sm); overflow: hidden; background: var(--black-2); }
