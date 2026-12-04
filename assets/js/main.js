@@ -126,9 +126,29 @@
     requestAnimationFrame(tick);
   }
 
-  /* ---------- Ticker: duplicate tracks for a seamless loop ---------- */
+  /* ---------- Ticker: two identical cycles, each covering the row ---------- */
   const tickers = $$(".ticker__track");
-  tickers.forEach(t => (t.innerHTML += t.innerHTML));
+  tickers.forEach(track => {
+    const row = track.parentElement;
+    const cycle = track.firstElementChild;
+    const sequence = cycle.firstElementChild;
+    const secondsPerSequence = track.classList.contains("ticker__track--rev") ? 12 : 20;
+    const fit = () => {
+      const width = sequence.offsetWidth;
+      if (!width) return;
+      const count = Math.ceil((row.clientWidth + 32) / width);
+      if (track.children.length === 2 && cycle.children.length === count) return;
+      cycle.replaceChildren(sequence);
+      for (let i = 1; i < count; i++) cycle.append(sequence.cloneNode(true));
+      track.replaceChildren(cycle, cycle.cloneNode(true));
+      track.style.setProperty("--ticker-duration", `${count * secondsPerSequence}s`);
+      track.classList.add("is-looping");
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(row);
+    observer.observe(sequence);
+  });
 
   /* ---------- Works ---------- */
   const grid = $("#worksGrid");
@@ -594,14 +614,15 @@
 
   // Ticker reacts to scroll velocity: speeds up and skews
   const anims = tickers.map(t => t.getAnimations()[0]).filter(Boolean);
-  const skewTo = gsap.quickTo(".ticker__track", "skewX", { duration: .5, ease: "power3.out" });
   let rate = 1;
+  let skew = 0;
   gsap.ticker.add(() => {
     const v = lenis ? lenis.velocity : 0;
     const target = 1 + Math.min(Math.abs(v) * .25, 6);
     rate += (target - rate) * .08;
     anims.forEach(a => (a.playbackRate = rate));
-    skewTo(Math.max(-12, Math.min(12, -v * .6)));
+    skew += (Math.max(-12, Math.min(12, -v * .6)) - skew) * .08;
+    tickers.forEach(t => t.style.setProperty("--ticker-skew", `${skew}deg`));
   });
 
   // Seamless crossfades: the page background dissolves between dark and paper

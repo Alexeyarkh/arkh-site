@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <script>if((location.protocol==="http:"||location.hostname.indexOf("www.")===0)&&/arkhfilm\.ru$/.test(location.hostname))location.replace("https://arkhfilm.ru"+location.pathname+location.search+location.hash)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Стоп, снято не то — arkh</title>
+  <title>Стоп, снято не то | arkh</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">
@@ -152,7 +152,7 @@
     <div>
       <p class="eyebrow">Ошибка 404 · дубль не удался</p>
       <h1>Стоп!<br><span>Снято не&nbsp;то</span></h1>
-      <p class="lead">Такой страницы нет — похоже, этот кадр ушёл в корзину монтажёра. Возвращаемся на площадку?</p>
+      <p class="lead">Похоже, этот кадр ушёл в корзину монтажёра. Возвращаемся на главную?</p>
       <div class="actions">
         <a class="btn btn--fire js-home" href="./">На главную →</a>
         <a class="btn btn--ghost" href="https://t.me/alexey_arkh" target="_blank" rel="noopener">Написать в Telegram</a>
@@ -189,7 +189,7 @@
       var num = document.getElementById("num"), sec = document.getElementById("sec");
       document.getElementById("stay").addEventListener("click", function () {
         stopped = true; leader.classList.add("is-stopped");
-        leader.querySelector(".leader__text").textContent = "Хорошо, остаёмся. Главная — по кнопке выше.";
+        leader.querySelector(".leader__text").textContent = "Хорошо, остаёмся. На главную можно вернуться по кнопке выше.";
       });
       (function run(now) {
         if (stopped) return;

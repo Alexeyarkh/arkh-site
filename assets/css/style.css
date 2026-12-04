@@ -451,9 +451,15 @@ ol, ul { padding: 0; list-style: none; }
 .ticker { position: relative; background: var(--black); color: var(--white); padding: clamp(36px, 5vw, 72px) 0; overflow: visible; overflow-x: clip; border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08); }
 .ticker__row { overflow: hidden; }
 .ticker__track {
-  display: flex; align-items: center; gap: .45em; width: max-content; will-change: transform;
+  --ticker-gap: .45em;
+  display: flex; align-items: center; width: max-content; will-change: translate, transform;
   font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: clamp(44px, 8vw, 140px); line-height: 1.05; letter-spacing: -.03em;
-  animation: marquee 40s linear infinite;
+  transform: skewX(var(--ticker-skew, 0deg));
+}
+.ticker__track.is-looping { animation: ticker-loop var(--ticker-duration) linear infinite; }
+.ticker__cycle, .ticker__sequence { display: flex; align-items: center; flex: none; }
+.ticker__sequence {
+  gap: var(--ticker-gap); padding-inline-end: var(--ticker-gap); white-space: nowrap;
 }
 .ticker__track span { transition: color .3s, -webkit-text-stroke-color .3s; }
 .ticker__track .o { color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.55); }
@@ -463,9 +469,10 @@ ol, ul { padding: 0; list-style: none; }
   animation: spin 6s linear infinite; filter: drop-shadow(0 0 12px var(--fire));
 }
 .ticker__row--sub { margin-top: clamp(14px, 1.6vw, 24px); }
-.ticker__row--sub .ticker__track { font-family: var(--f-mono); font-weight: 400; font-size: clamp(14px, 1.3vw, 20px); letter-spacing: .2em; gap: 1.6em; color: rgba(255,255,255,.55); animation-duration: 50s; }
+.ticker__row--sub .ticker__track { --ticker-gap: 1.6em; font-family: var(--f-mono); font-weight: 400; font-size: clamp(14px, 1.3vw, 20px); letter-spacing: .2em; color: rgba(255,255,255,.55); }
 .ticker__row--sub b { color: var(--fire); font-weight: 400; }
-.ticker__track--rev { animation-direction: reverse; }
+.ticker__track--rev.is-looping { animation-direction: reverse; }
+@keyframes ticker-loop { to { translate: -50% 0; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- Manifest ---------- */
@@ -1111,8 +1118,7 @@ ol, ul { padding: 0; list-style: none; }
   .strip.is-swipe::-webkit-scrollbar { display: none; }
   .strip.is-swipe .shot { height: 300px; scroll-snap-align: start; }
   .strip.is-swipe .shot--wide { aspect-ratio: 4 / 3; }
-  /* «досматривают / пересылают / покупают» fits the screen */
-  .ticker__row--sub .ticker__track { font-size: 11px; letter-spacing: .12em; gap: 1em; }
+  .ticker__row--sub .ticker__track { --ticker-gap: 1em; font-size: 11px; letter-spacing: .12em; }
 }
 
 /* ---------- Footer: three tidy columns ---------- */

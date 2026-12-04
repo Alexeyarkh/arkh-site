@@ -5,7 +5,7 @@
 window.SITE = {
   BRAND_NAME: "arkh",                       // гигантский wordmark, title, футер
   TELEGRAM_URL: "https://t.me/alexey_arkh",    // все кнопки «Написать» ведут сюда
-  CITY: "Москва — Тверь — Санкт-Петербург",
+  CITY: "Москва · Тверь · Санкт-Петербург",
   YEAR: 2026,
 
   // Видео-подложки. Пока пусто — показываются огненные градиенты.
@@ -28,7 +28,7 @@ window.SITE = {
     { title: "Анонс мероприятия", client: "Анатолий Сульянов", category: "reels", ratio: "vertical", poster: "assets/img/works/sulyanov.jpg?v=2", video: "assets/video/works/sulyanov.mp4", task: "Вертикальный анонс события с героем-спикером.", result: "", page: "proekt-sulyanov.html" },
     { title: "Serebryakov", client: "Фабрика мебели", category: "brand", ratio: "wide", poster: "assets/img/works/mr-shkaff.jpg?v=2", video: "assets/video/works/mr-shkaff.mp4", task: "Имиджевый фильм с основателем на производстве и 3D-визуализацией продукта.", result: "", page: "proekt-serebryakov.html" },
     { title: "Рекламный ролик для VK Бизнес", client: "VK Бизнес", category: "reels", ratio: "vertical", poster: "assets/img/works/vk-biznes.jpg?v=2", video: "assets/video/works/vk-biznes.mp4", task: "Вертикальный ролик о сервисе онлайн-записи для малого бизнеса.", result: "", page: "proekt-vk-biznes.html" },
-    { title: "Каркасные дома", client: "Строительная компания", category: "ads", ratio: "wide", poster: "assets/img/works/doma.jpg?v=2", video: "assets/video/works/doma.mp4", task: "Фильм о строительстве дома — от разметки до аэросъёмки готового объекта.", result: "", page: "proekt-doma.html" },
+    { title: "Каркасные дома", client: "Строительная компания", category: "ads", ratio: "wide", poster: "assets/img/works/doma.jpg?v=2", video: "assets/video/works/doma.mp4", task: "Фильм о строительстве дома: от разметки до аэросъёмки готового объекта.", result: "", page: "proekt-doma.html" },
     { title: "Мебель на заказ", client: "Loft Point", category: "reels", ratio: "vertical", poster: "assets/img/works/loft-point.jpg?v=2", video: "assets/video/works/loft-point.mp4", task: "Вертикальная реклама мебели на заказ с субтитрами под соцсети.", result: "", page: "proekt-loft-point.html" },
     { title: "Avest Ozonator", client: "Товар для дома", category: "ads", ratio: "wide", poster: "assets/img/works/ozonator.jpg?v=2", video: "assets/video/works/ozonator.mp4", task: "Рекламный ролик товара с моушн-плашками о свойствах продукта.", result: "", page: "proekt-ozonator.html" },
     { title: "Простор", client: "VK", category: "reels", ratio: "vertical", poster: "assets/img/works/vk-prostor.jpg?v=2", video: "assets/video/works/vk-prostor.mp4", task: "Промо-ролик сообщества «Простор» во ВКонтакте.", result: "", page: "proekt-vk-prostor.html" },
