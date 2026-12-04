@@ -380,8 +380,9 @@
     const big = i === mid && !s.src; // the logo tile is only for the placeholder strip
     f.className = "shot" + (big ? " shot--big" : "") + (s.wide ? " shot--wide" : "") + (s.square ? " shot--square" : "");
     f.style.margin = "0";
+    if (s.src) f.dataset.shotSrc = s.src;
     const variants = ["fire-bg--mono", "", "fire-bg--car"];
-    f.innerHTML = (s.src ? `<img src="${s.src}" alt="${s.caption || ""}" loading="lazy">` : `<div class="fire-bg ${variants[i % 3]}"></div>`) +
+    f.innerHTML = (s.src ? "" : `<div class="fire-bg ${variants[i % 3]}"></div>`) +
       (big ? `<img class="shot__logo" src="assets/img/logo-white.png" alt="">` : "") +
       `<figcaption>${s.caption || ""}</figcaption>`;
     strip.appendChild(f);
@@ -391,6 +392,14 @@
   const swipePhone = !canHover && matchMedia("(max-width: 720px)").matches;
   if (strip && swipePhone) strip.classList.add("is-swipe");
   else if (strip && strip.children.length) strip.innerHTML += strip.innerHTML;
+
+  // Decorative photos are backgrounds so browser image toolbars don't cover their captions.
+  const shotObserver = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    target.style.backgroundImage = `url(${JSON.stringify(target.dataset.shotSrc)})`;
+    shotObserver.unobserve(target);
+  }), { rootMargin: "400px 600px" });
+  $$(".shot[data-shot-src]", strip).forEach(shot => shotObserver.observe(shot));
 
   /* ---------- Phone swipe rows: a progress line shows there is more to the right ---------- */
   if (swipePhone) {
