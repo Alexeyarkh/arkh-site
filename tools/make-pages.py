@@ -102,7 +102,6 @@ CASES = {
         ["Сценарий и интервью", "Съёмка на производстве", "3D-визуализация", "Монтаж, цвет и звук"]),
 }
 
-CASE_QUOTES = {"pro-opyty": "Просто вау, спасибо огромное!"}
 FRAME_CAPTIONS = {
     "pro-opyty": ["Набор для опытов", "Дети открывают набор", "Дракон в гостиной",
                  "Набор «Коралловый сад»", "Дети среди кристаллов", "Линейка наборов"],
@@ -336,8 +335,6 @@ def build_case(w, works):
 {done_html}
         </ul>''' if done else ""
     result = f'\n        <p class="case__result">{e(w["result"])}</p>' if w.get("result") else ""
-    quote = CASE_QUOTES.get(w["key"])
-    quote_html = f'\n        <blockquote class="case__quote">«{e(quote)}»<span>Реакция клиента</span></blockquote>' if quote else ""
     frame_paths = sorted((ROOT / "assets/img/frames" / w["key"]).glob("*.jpg"))
     if len(frame_paths) != 6:
         raise SystemExit(f"Нужно шесть кадров для проекта {w['key']}. Найдено: {len(frame_paths)}")
@@ -366,7 +363,7 @@ def build_case(w, works):
     <section class="case__story" aria-labelledby="caseStoryTitle">
       <h2 class="case__h" id="caseStoryTitle">О проекте</h2>
       <div class="case__info">
-{about_html}{result}{done_block}{quote_html}
+{about_html}{result}{done_block}
       </div>
     </section>
   </div>
