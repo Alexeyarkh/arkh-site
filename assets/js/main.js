@@ -132,16 +132,20 @@
     const row = track.parentElement;
     const cycle = track.firstElementChild;
     const sequence = cycle.firstElementChild;
-    const secondsPerSequence = track.classList.contains("ticker__track--rev") ? 12 : 20;
+    const isSubRow = track.classList.contains("ticker__track--rev");
     const fit = () => {
       const width = sequence.offsetWidth;
       if (!width) return;
       const count = Math.ceil((row.clientWidth + 32) / width);
-      if (track.children.length === 2 && cycle.children.length === count) return;
-      cycle.replaceChildren(sequence);
-      for (let i = 1; i < count; i++) cycle.append(sequence.cloneNode(true));
-      track.replaceChildren(cycle, cycle.cloneNode(true));
-      track.style.setProperty("--ticker-duration", `${count * secondsPerSequence}s`);
+      if (track.children.length !== 2 || cycle.children.length !== count) {
+        cycle.replaceChildren(sequence);
+        for (let i = 1; i < count; i++) cycle.append(sequence.cloneNode(true));
+        track.replaceChildren(cycle, cycle.cloneNode(true));
+      }
+      // Match the preview's reading pace regardless of the width of the cycle.
+      const speed = row.clientWidth <= 720 ? 18 : 24;
+      const duration = isSubRow ? count * 12 : cycle.offsetWidth / speed;
+      track.style.setProperty("--ticker-duration", `${duration}s`);
       track.classList.add("is-looping");
     };
     fit();
@@ -612,8 +616,9 @@
     $(".hero").addEventListener("mousemove", e => { ax((e.clientX / innerWidth - .5) * -18); ay((e.clientY / innerHeight - .5) * -12); });
   }
 
-  // Ticker reacts to scroll velocity: speeds up and skews
-  const anims = tickers.map(t => t.getAnimations()[0]).filter(Boolean);
+  // Only the lower row keeps the scroll-driven speed and skew.
+  const reactiveTickers = tickers.filter(t => t.classList.contains("ticker__track--rev"));
+  const anims = reactiveTickers.map(t => t.getAnimations()[0]).filter(Boolean);
   let rate = 1;
   let skew = 0;
   gsap.ticker.add(() => {
@@ -622,7 +627,7 @@
     rate += (target - rate) * .08;
     anims.forEach(a => (a.playbackRate = rate));
     skew += (Math.max(-12, Math.min(12, -v * .6)) - skew) * .08;
-    tickers.forEach(t => t.style.setProperty("--ticker-skew", `${skew}deg`));
+    reactiveTickers.forEach(t => t.style.setProperty("--ticker-skew", `${skew}deg`));
   });
 
   // Seamless crossfades: the page background dissolves between dark and paper
