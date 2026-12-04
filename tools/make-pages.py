@@ -61,9 +61,12 @@ SERVICES = [
 
 # Тексты страниц проектов: ключ — имя файла видео без .mp4
 CASES = {
-    "pro-opyty": ("Реклама наборов для опытов PRO Опыты",
-        "Рекламный ролик детских наборов для опытов для продаж на маркетплейсе. Юные учёные открывают набор — и комната превращается в сказочный 3D-мир с огнедышащим драконом.",
-        ["Сценарий и раскадровка", "Съёмка с детьми в интерьере", "3D-персонаж и спецэффекты", "Монтаж, цвет и звук", "Версии для карточки товара"]),
+    "pro-opyty": ("PRO Опыты. Новогодняя реклама для «Мистер Ант»",
+        "«Мистер Ант» обратились ко мне перед Новым годом. Они хотели показать свои наборы для экспериментов как подарок и искали идею для рекламы на маркетплейсах и в интернете. Мы начали с самих наборов: посмотрели, какие опыты в них есть и что из этого может стать историей.\n\n"
+        "В одном наборе был опыт «Дракон» с маленьким вулканом. Я предложил клиенту простой ход: ребёнок запускает вулкан, а из него вылетает настоящий огнедышащий дракон. С кристаллами придумали похожую сцену. Дома дети выращивают их сами, а в ролике оказываются под водой и трогают огромные кристаллы руками. Мне хотелось, чтобы ребёнок посмотрел это и подумал: «Я тоже хочу попробовать».\n\n"
+        "Мы написали сценарий и собрали черновую визуализацию, чтобы вместе с клиентом ещё до съёмки увидеть, как комната переходит в сказочный мир. Потом подготовили съёмку и сняли сцены с детьми. С ребятами было здорово работать, на площадке было легко и весело.\n\n"
+        "После съёмки команда по графике вписала дракона и подводный мир в отснятые кадры. Сделали цветокоррекцию, собрали монтаж под музыку и показали клиенту финальную версию. Его первая реакция: «Просто вау, спасибо огромное!»",
+        []),
     "sulyanov": ("Вертикальный анонс мероприятия с Анатолием Сульяновым",
         "Динамичный вертикальный ролик-анонс бойцовского события: герой-спикер в октагоне, кинетическая типографика и монтаж в ритм музыки.",
         ["Сценарий и подача героя", "Съёмка в зале", "Кинетическая типографика", "Монтаж под ритм", "Версия 9:16 для соцсетей"]),
@@ -288,15 +291,17 @@ def build_service(s, works):
 def build_case(w, works):
     s = next(x for x in SERVICES if x["cat"] == w["category"])
     h1, about, done = CASES[w["key"]]
+    paragraphs = about.split("\n\n")
+    about_html = "\n".join(f'      <p class="case__text">{e(paragraph)}</p>' for paragraph in paragraphs)
     url = f"{SITE}/{w['page']}"
     vert = w.get("ratio") == "vertical"
     poster = w["poster"].split("?")[0]
     title = f"{h1} — {s['short'].lower() if s['cat'] != 'ads' else 'рекламный ролик'} | arkh"
-    desc = f"{about} Видеопродакшн arkh: работаем в Твери, Москве и Санкт-Петербурге."
+    desc = f"{paragraphs[0]} Видеопродакшн arkh: работаем в Твери, Москве и Санкт-Петербурге."
     same = [x for x in works if x["category"] == w["category"] and x is not w]
     others = (same + [x for x in works if x["category"] != w["category"]])[:3]
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "VideoObject", "name": h1, "description": about, "thumbnailUrl": f"{SITE}/{poster}",
+        {"@type": "VideoObject", "name": h1, "description": paragraphs[0], "thumbnailUrl": f"{SITE}/{poster}",
          "contentUrl": f"{SITE}/{w['video']}", "uploadDate": PUBLISHED, "inLanguage": "ru", "publisher": org_ref(),
          "creator": org_ref()},
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -305,6 +310,11 @@ def build_case(w, works):
             {"@type": "ListItem", "position": 3, "name": w["title"], "item": url}]},
     ]}
     done_html = "\n".join(f"        <li>{e(d)}</li>" for d in done)
+    done_block = f'''
+      <h2 class="case__h">Что сделали</h2>
+      <ul class="case__list">
+{done_html}
+      </ul>''' if done else ""
     result = f'\n      <p class="case__result">{e(w["result"])}</p>' if w.get("result") else ""
     more = "\n".join(
         f'    <a class="svc-more__card" href="{o["page"]}" style="background-image:url({o["poster"]})">'
@@ -323,11 +333,7 @@ def build_case(w, works):
     </div>
     <div class="case__info">
       <h2 class="case__h">О проекте</h2>
-      <p class="case__text">{e(about)}</p>{result}
-      <h2 class="case__h">Что сделали</h2>
-      <ul class="case__list">
-{done_html}
-      </ul>
+{about_html}{result}{done_block}
       <a href="#" class="btn btn--fire js-tg">Хочу так же <span class="btn__arrow">→</span></a>
     </div>
   </section>
