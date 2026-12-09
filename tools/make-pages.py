@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Собирает страницы услуг и страницы проектов.
+"""Собирает услуги, проекты, каталог статей и карту сайта.
 
   reklama.html, vertikalnyj-kontent.html, imidzhevye-filmy.html — услуги (тексты в SERVICES)
   proekt-*.html — по одной на каждую работу (тексты в CASES, остальное из config.js)
 
 Работы, их порядок, категория, видео и обложка берутся из assets/js/config.js (WORKS).
-После правки config.js или текстов здесь запустите из корня сайта:
+Карточки каталога добавляйте в ARTICLES после подготовки HTML статьи.
+После правки config.js, каталога или текстов здесь запустите из корня сайта:
     python3 tools/make-pages.py
 """
 import html
@@ -19,10 +20,18 @@ SITE = "https://arkhfilm.ru"
 EMAIL = "arkhfilm@gmail.com"
 CITIES = ("Тверь", "Москва", "Санкт-Петербург")
 PUBLISHED = "2026-10-13"
-ARTICLE_PAGES = {
-    "stati.html": "2026-12-09",
-    "video-dlya-kartochki-tovara.html": "2026-12-09",
-}
+ARTICLES_PER_PAGE = 10
+ARTICLES = [
+    {
+        "file": "video-dlya-kartochki-tovara.html",
+        "title": "Какое видео снять для карточки товара на Ozon и Wildberries",
+        "accent": "карточки товара",
+        "description": "Как выбрать, что показать в ролике, и продумать кадры до съёмки. Разбираем на примере PRO Опыты.",
+        "cover": "assets/img/frames/pro-opyty/03.jpg",
+        "date": "2026-12-09",
+        "date_label": "9 декабря 2026",
+    },
+]
 
 SERVICES = [
     {
@@ -399,14 +408,73 @@ def build_case(w, works):
     print("ok", w["page"])
 
 
-def build_sitemap(works):
+def build_articles():
+    template = (ROOT / "tools/articles-index.html").read_text(encoding="utf-8")
+    articles = sorted(ARTICLES, key=lambda article: article["date"], reverse=True)
+    article_urls = {article["file"]: article["date"] for article in articles}
+    groups = [articles[start:start + ARTICLES_PER_PAGE] for start in range(0, len(articles), ARTICLES_PER_PAGE)]
+    index_files = ["stati.html" if page == 1 else f"stati-{page}.html"
+                   for page in range(1, len(groups) + 1)]
+    for number, group in enumerate(groups, start=1):
+        file_name = index_files[number - 1]
+        page_label = f"Страница {number}"
+        title = "Статьи о видеопродакшне и рекламе"
+        if number > 1:
+            title += f" · {page_label}"
+        title += " | arkh"
+        current = ' aria-current="page"' if number == 1 else ""
+        crumbs = '<span aria-current="page">Статьи</span>'
+        if number > 1:
+            crumbs = f'<a href="stati.html">Статьи</a><span aria-hidden="true">/</span><span aria-current="page">{page_label}</span>'
+        cards = "\n".join(article_card(article, first=index == 0) for index, article in enumerate(group))
+        pagination = ""
+        if len(index_files) > 1:
+            links = [
+                f'<span aria-current="page" aria-label="Страница {page}">{page}</span>'
+                if page == number
+                else f'<a href="{path}" aria-label="Страница {page}">{page}</a>'
+                for page, path in enumerate(index_files, start=1)
+            ]
+            pagination = '\n    <nav class="articles-pagination" aria-label="Страницы статей">\n'
+            pagination += "\n".join(f"      {link}" for link in links) + "\n    </nav>"
+        html_page = template.format(
+            title=e(title), url=f"{SITE}/{file_name}", image=f"{SITE}/{e(group[0]['cover'])}",
+            current=current, crumbs=crumbs, cards=cards, pagination=pagination,
+        )
+        (ROOT / file_name).write_text(html_page, encoding="utf-8")
+        article_urls[file_name] = group[0]["date"]
+        print("ok", file_name)
+    return article_urls
+
+
+def article_card(article, first):
+    title = e(article["title"])
+    accent = article.get("accent")
+    if accent:
+        accent = e(accent)
+        title = title.replace(accent, f'<span class="article-accent">{accent}</span>', 1)
+    load = 'fetchpriority="high"' if first else 'loading="lazy" decoding="async"'
+    return f"""      <article class="article-card">
+        <a href="{e(article['file'])}" class="article-card__link">
+          <img src="{e(article['cover'])}" alt="" width="1280" height="720" {load}>
+          <div class="article-card__copy">
+            <time datetime="{e(article['date'])}">{e(article['date_label'])}</time>
+            <h2>{title}</h2>
+            <p>{e(article['description'])}</p>
+            <span class="article-card__action">Читать статью <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </article>"""
+
+
+def build_sitemap(works, article_urls):
     urls = [("", "1.0")] + [(s["file"], "0.8") for s in SERVICES] + [(w["page"], "0.6") for w in works]
     rows = "".join(f"  <url>\n    <loc>{SITE}/{u}</loc>\n    <lastmod>{PUBLISHED[:4]}-10-15</lastmod>\n"
                    f"    <changefreq>monthly</changefreq>\n    <priority>{p}</priority>\n  </url>\n" for u, p in urls)
     rows += f"  <url>\n    <loc>{SITE}/privacy.html</loc>\n    <changefreq>yearly</changefreq>\n    <priority>0.3</priority>\n  </url>\n"
     rows += "".join(
         f"  <url>\n    <loc>{SITE}/{page}</loc>\n    <lastmod>{updated}</lastmod>\n  </url>\n"
-        for page, updated in ARTICLE_PAGES.items()
+        for page, updated in article_urls.items()
     )
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n",
@@ -414,12 +482,13 @@ def build_sitemap(works):
     print("ok sitemap.xml")
 
 
-works = read_works()
-missing = [w["key"] for w in works if w["key"] not in CASES]
-if missing:
-    raise SystemExit(f"Нет текста для проектов: {missing} — добавьте их в CASES")
-for s in SERVICES:
-    build_service(s, works)
-for w in works:
-    build_case(w, works)
-build_sitemap(works)
+if __name__ == "__main__":
+    works = read_works()
+    missing = [work["key"] for work in works if work["key"] not in CASES]
+    if missing:
+        raise SystemExit(f"Нет текста для проектов: {missing} — добавьте их в CASES")
+    for service in SERVICES:
+        build_service(service, works)
+    for work in works:
+        build_case(work, works)
+    build_sitemap(works, build_articles())
