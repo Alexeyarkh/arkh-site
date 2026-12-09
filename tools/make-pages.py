@@ -19,6 +19,10 @@ SITE = "https://arkhfilm.ru"
 EMAIL = "arkhfilm@gmail.com"
 CITIES = ("Тверь", "Москва", "Санкт-Петербург")
 PUBLISHED = "2026-10-13"
+ARTICLE_PAGES = {
+    "stati.html": "2026-12-09",
+    "video-dlya-kartochki-tovara.html": "2026-12-09",
+}
 
 SERVICES = [
     {
@@ -335,6 +339,11 @@ def build_case(w, works):
 {done_html}
         </ul>''' if done else ""
     result = f'\n        <p class="case__result">{e(w["result"])}</p>' if w.get("result") else ""
+    article_link = (
+        '\n        <a class="modal__more mono" href="video-dlya-kartochki-tovara.html">'
+        'Читать статью о видео для карточки товара ↗</a>'
+        if w["key"] == "pro-opyty" else ""
+    )
     frame_paths = sorted((ROOT / "assets/img/frames" / w["key"]).glob("*.jpg"))
     if len(frame_paths) != 6:
         raise SystemExit(f"Нужно шесть кадров для проекта {w['key']}. Найдено: {len(frame_paths)}")
@@ -363,7 +372,7 @@ def build_case(w, works):
     <section class="case__story" aria-labelledby="caseStoryTitle">
       <h2 class="case__h" id="caseStoryTitle">О проекте</h2>
       <div class="case__info">
-{about_html}{result}{done_block}
+{about_html}{result}{done_block}{article_link}
       </div>
     </section>
   </div>
@@ -395,6 +404,10 @@ def build_sitemap(works):
     rows = "".join(f"  <url>\n    <loc>{SITE}/{u}</loc>\n    <lastmod>{PUBLISHED[:4]}-10-15</lastmod>\n"
                    f"    <changefreq>monthly</changefreq>\n    <priority>{p}</priority>\n  </url>\n" for u, p in urls)
     rows += f"  <url>\n    <loc>{SITE}/privacy.html</loc>\n    <changefreq>yearly</changefreq>\n    <priority>0.3</priority>\n  </url>\n"
+    rows += "".join(
+        f"  <url>\n    <loc>{SITE}/{page}</loc>\n    <lastmod>{updated}</lastmod>\n  </url>\n"
+        for page, updated in ARTICLE_PAGES.items()
+    )
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n",
                                        encoding="utf-8")

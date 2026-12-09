@@ -101,4 +101,12 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://arkhfilm.ru/stati.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://arkhfilm.ru/video-dlya-kartochki-tovara.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
 </urlset>
